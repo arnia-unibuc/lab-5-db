@@ -1,47 +1,97 @@
-const express = require('express');
+const { Op } = require('sequelize');
+const { User, Post } = require('./models');
 
-const app = express();
+/* SEQUELIZE QUERY EXERCISES
+ *
+ * Complete exercises E1-E3 in the models/ folder first!
+ *
+ * This file contains query exercises for Sequelize ORM.
+ * Models and relationships are defined in models/User.js, models/Post.js, and models/index.js
+ *
+ * SOLUTION BELOW - Students should implement above this line
+ * ================================================================
+ */
 
-app.use(express.json());
+/* E4 - Find First User
+ * Write a function that finds and returns the first user in the database.
+ * Use Sequelize's findOne() method without any conditions.
+ *
+ * @returns {Promise<User|null>} The first user or null if no users exist
+ */
+async function findFirstUser() {
 
-const db = {
-    users: [],
+}
+
+/* E5 - Find User by Primary Key
+ * Write a function that finds a user by their ID using findByPk().
+ *
+ * @param {number} userId - The user ID to search for
+ * @returns {Promise<User|null>} The user or null if not found
+ */
+async function findUserById(userId) {
+
+}
+
+/* E6 - Find Users by Multiple IDs (whereIn)
+ * Write a function that finds all users whose IDs are in a given array.
+ * Use the Op.in operator with a where clause.
+ *
+ * @param {number[]} userIds - Array of user IDs to search for
+ * @returns {Promise<User[]>} Array of users with matching IDs
+ */
+async function findUsersByIds(userIds) {
+}
+
+/* E7 - Create a New User
+ * Write a function that creates a new user in the database.
+ * Use the create() method.
+ *
+ * @param {string} name - User's name
+ * @param {string} email - User's email
+ * @param {number} age - User's age (optional)
+ * @returns {Promise<User>} The created user
+ */
+async function createUser(name, email, age = null) {
+}
+
+/* E8 - Update User by ID
+ * Write a function that updates a user's information.
+ * Use the update() method with a where clause.
+ * Return the number of rows affected.
+ *
+ * @param {number} userId - The user ID to update
+ * @param {Object} updates - Object containing fields to update
+ * @returns {Promise<number>} Number of rows updated
+ */
+async function updateUser(userId, updates) {
+}
+
+/* E9 - Find User with Their Posts (Basic Join)
+ * Write a function that finds a user by ID and includes all their posts.
+ * Use the include option to perform a JOIN.
+ *
+ * @param {number} userId - The user ID to search for
+ * @returns {Promise<User|null>} User with posts included, or null
+ */
+async function findUserWithPosts(userId) {
+}
+
+/* E10 - Find Posts with Keyword in Title or Content
+ * Write a function that searches for posts containing a keyword in either title or content.
+ * Use Op.or and Op.like operators.
+ *
+ * @param {string} keyword - The keyword to search for
+ * @returns {Promise<Post[]>} Array of posts matching the search
+ */
+async function searchPosts(keyword) {
+}
+
+module.exports = {
+  findFirstUser,
+  findUserById,
+  findUsersByIds,
+  createUser,
+  updateUser,
+  findUserWithPosts,
+  searchPosts,
 };
-
-/* E1 - Create Users
- * Definiti o ruta care sa primeasca un request de tip POST la adresa /users.
- * Ruta va primi un obiect de forma { name: String, email: String }.
- * Daca obiectul nu are ambele proprietati, se va returna un mesaj de eroare.
- * Daca obiectul are ambele proprietati, se va adauga in array-ul users din memorie.
- * Ruta va returna obiectul adaugat impreuna cu un id generat automat.
- */
-
-
-/* E2 - Update Users
- * Definiti o ruta care sa primeasca un request de tip PUT la adresa /users/:id.
- * Ruta va primi un obiect de forma { name: String, email: String }.
- * Daca obiectul nu are ambele proprietati, se va returna un mesaj de eroare.
- * Daca obiectul are ambele proprietati, se va cauta in array-ul users din memorie user-ul cu id-ul primit in ruta.
- * Daca user-ul nu exista, se va returna un mesaj de eroare.
- * Daca user-ul exista, i se vor actualiza proprietatile cu valorile din obiect si se va returna obiectul actualizat.
- */
-
-
-/* E3 - List Users
- * Definiti o ruta care sa primeasca un request de tip GET la adresa /users.
- * Ruta poate accepta doua query params optionale: page si limit.
- * Daca exista, page si limit trebuie sa fie numere pozitive.
- * Daca nu exista, page si limit vor avea valorile implicite 0 si 10.
- * Ruta va returna un array de useri care respecta pagina si limita specificate.
- * Daca nu exista useri care sa respecte pagina si limita, se va returna un array gol.
- */
-
-
-/* E4 - Delete Users
- * Definiti o ruta care sa primeasca un request de tip DELETE la adresa /users/:id.
- * Ruta va cauta in array-ul users din memorie user-ul cu id-ul primit in ruta.
- * Daca user-ul nu exista, se va returna un mesaj de eroare.
- * Daca user-ul exista, se va sterge din array.
- */
-
-module.exports = app;
