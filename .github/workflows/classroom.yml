@@ -45,6 +45,54 @@ jobs:
         setup-command: npm install
         command: npm test -- --test-name-pattern "E4"
         timeout: 10
+    - name: E5
+      id: e5
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: E5
+        setup-command: npm install
+        command: npm test -- --test-name-pattern "E5"
+        timeout: 10
+    - name: E6
+      id: e6
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: E6
+        setup-command: npm install
+        command: npm test -- --test-name-pattern "E6"
+        timeout: 10
+    - name: E7
+      id: e7
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: E7
+        setup-command: npm install
+        command: npm test -- --test-name-pattern "E7"
+        timeout: 10
+    - name: E8
+      id: e8
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: E8
+        setup-command: npm install
+        command: npm test -- --test-name-pattern "E8"
+        timeout: 10
+    - name: E9
+      id: e9
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: E9
+        setup-command: npm install
+        command: npm test -- --test-name-pattern "E9"
+        timeout: 10
+    - name: E10
+      id: e10
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: E10
+        setup-command: npm install
+        command: npm test -- --test-name-pattern "E10"
+        timeout: 10
     - name: Autograding Reporter
       uses: classroom-resources/autograding-grading-reporter@v1
       env:
@@ -52,5 +100,11 @@ jobs:
         E2_RESULTS: "${{steps.e2.outputs.result}}"
         E3_RESULTS: "${{steps.e3.outputs.result}}"
         E4_RESULTS: "${{steps.e4.outputs.result}}"
+        E5_RESULTS: "${{steps.e5.outputs.result}}"
+        E6_RESULTS: "${{steps.e6.outputs.result}}"
+        E7_RESULTS: "${{steps.e7.outputs.result}}"
+        E8_RESULTS: "${{steps.e8.outputs.result}}"
+        E9_RESULTS: "${{steps.e9.outputs.result}}"
+        E10_RESULTS: "${{steps.e10.outputs.result}}"
       with:
-        runners: e1,e2,e3,e4
+        runners: e1,e2,e3,e4,e5,e6,e7,e8,e9,e10
